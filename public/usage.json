@@ -1,12 +1,7 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-07T17:59:17.570Z",
+  "generatedAt": "2026-12-07T18:00:36.412Z",
   "machines": [
-    {
-      "id": "estimate-2026-06-17-2026-10-18",
-      "platform": "estimate",
-      "collectedAt": "2026-10-18T23:59:59.000Z"
-    },
     {
       "id": "m5",
       "platform": "darwin",
@@ -41,18 +36,14 @@
         "outputTokens": 294471894,
         "cacheCreationTokens": 1412065513,
         "cacheReadTokens": 84889726426,
-        "totalTokens": 122680282014
+        "totalTokens": 91763115486
       },
-      "totalTokens2026": 122680282014,
+      "totalTokens2026": 91763115486,
       "totalTokensMonth": 11904702519,
       "models": [
         {
           "model": "claude-opus-5-5",
           "totalTokens": 51666800214
-        },
-        {
-          "model": "estimated (unrecorded 2026-06-17 to 2026-10-18)",
-          "totalTokens": 30917166528
         },
         {
           "model": "k3.1-pro",
@@ -631,10 +622,6 @@
       ],
       "byMachine": [
         {
-          "machine": "estimate-2026-06-17-2026-10-18",
-          "totalTokens": 30917166528
-        },
-        {
           "machine": "m5",
           "totalTokens": 54383395035
         },
@@ -999,15 +986,15 @@
   },
   "headline": {
     "tokensMonth": 14773298727,
-    "tokens2026": 138434792871,
-    "totalTokens": 138535169125,
+    "tokens2026": 107517626343,
+    "totalTokens": 107618002597,
     "outputTokens": 325734468,
-    "modelsUsed": 48,
+    "modelsUsed": 47,
     "machineCount": 5,
     "tokenAnchor": {
-      "value": 138434792871,
-      "atMs": 1796666357570,
-      "ratePerSec": 3997
+      "value": 107517626343,
+      "atMs": 1796666436413,
+      "ratePerSec": 3104
     }
   },
   "dailyCombined": [
