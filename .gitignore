@@ -13,3 +13,4 @@ scripts/last-run.log
 scripts/daemon.log
 .archive/
 .wrangler/
+.cache/
