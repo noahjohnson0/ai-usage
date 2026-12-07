@@ -10,3 +10,4 @@ reporter/secrets.local.json
 
 scripts/last-run.log
 .live.log*
+scripts/daemon.log
