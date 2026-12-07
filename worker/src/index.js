@@ -1,6 +1,6 @@
 // Live AI-usage counter for nanlives.com.
 //
-//   POST /update   (Authorization: Bearer WRITE_TOKEN) body: { headline, agents, machine }
+//   POST /update   (Authorization: Bearer WRITE_TOKEN) body: { headline, agents, machine, samples: [{ t, tok, agents }] }
 //   GET  /         latest headline as JSON
 //   GET  /ws       WebSocket: sends the latest headline on connect and on every update
 //
@@ -9,6 +9,8 @@
 // total at the end of each minute and the most agents seen in it) for the
 // header sparkline. Measured numbers only: the daemon on the machine that
 // runs the agents sends totals it read from local logs; nothing here projects.
+const clampAgents = (a) => (Number.isFinite(a) ? Math.max(0, Math.min(999, Math.round(a))) : 0);
+
 const ORIGINS = ["https://nanlives.com", "https://www.nanlives.com"];
 
 function cors(req) {
@@ -69,15 +71,33 @@ export class Counter {
       const prev = await this.latest();
       // The 2026 total never goes down; a reader restart that re-counts slightly
       // lower is held at the previous value until real usage passes it.
-      const tokens2026 = Math.max(h.tokens2026, prev?.tokens2026 || 0);
-      const agents = Number.isFinite(body.agents) ? Math.max(0, Math.min(999, Math.round(body.agents))) : 0;
-      const minute = Math.floor(Date.now() / 60000);
+      const floor = prev?.tokens2026 || 0;
+      const tokens2026 = Math.max(h.tokens2026, floor);
+      const agents = clampAgents(body.agents);
+      // The daemon samples every few seconds and posts the samples in one batch
+      // every 30 s, so this object sleeps between posts instead of staying awake
+      // all day (the free tier caps Durable Object duration). Browsers replay a
+      // batch at its own pace, so the count still moves every few seconds.
+      const now = Date.now();
+      let samples = [];
+      let hi = floor;
+      for (const s of Array.isArray(body.samples) ? body.samples.slice(-200) : []) {
+        if (!Number.isFinite(s?.t) || !Number.isFinite(s?.tok) || s.t > now + 60000 || s.t < now - 3600000) continue;
+        hi = Math.max(hi, s.tok);
+        samples.push({ t: Math.round(s.t), tok: hi, agents: clampAgents(s.agents) });
+      }
+      samples.sort((a, b) => a.t - b.t);
+      if (!samples.length || samples[samples.length - 1].tok !== tokens2026) samples.push({ t: now, tok: tokens2026, agents });
+      const minute = Math.floor(now / 60000);
       const history = (prev?.history || []).filter((e) => e.m > minute - 60);
-      const last = history[history.length - 1];
-      if (last && last.m === minute) {
-        last.tok = tokens2026;
-        last.agents = Math.max(last.agents, agents);
-      } else history.push({ m: minute, tok: tokens2026, agents });
+      for (const s of samples) {
+        const m = Math.floor(s.t / 60000);
+        const last = history[history.length - 1];
+        if (last && last.m === m) {
+          last.tok = Math.max(last.tok, s.tok);
+          last.agents = Math.max(last.agents, s.agents);
+        } else if (!last || m > last.m) history.push({ m, tok: s.tok, agents: s.agents });
+      }
       const cur = {
         tokens2026,
         agents,
@@ -88,7 +108,7 @@ export class Counter {
         measuredAt: new Date().toISOString(),
       };
       await this.ctx.storage.put("latest", cur);
-      const msg = JSON.stringify(cur);
+      const msg = JSON.stringify({ ...cur, samples });
       for (const ws of this.ctx.getWebSockets()) {
         try {
           ws.send(msg);

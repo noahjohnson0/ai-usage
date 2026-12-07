@@ -1,5 +1,6 @@
 // Live usage daemon. Runs on the machine where the agents run, follows the local
-// logs, and posts measured totals to the ai-usage-live Worker every few seconds.
+// logs, samples measured totals every 3 s and posts them to the ai-usage-live
+// Worker in a batch every 30 s.
 //
 // The base is the merged usage.json in the live worktree, which publish-live.sh
 // rebuilds every 5 minutes from ccusage and the other adapters. On top of it the
@@ -24,7 +25,8 @@ const LIVE_URL = process.env.LIVE_URL || secrets.LIVE_URL;
 const TOKEN = process.env.LIVE_WRITE_TOKEN || secrets.LIVE_WRITE_TOKEN;
 const MACHINE = process.env.AI_USAGE_MACHINE || os.hostname();
 const WORKTREE = process.env.LIVE_WORKTREE || path.join(path.dirname(repoRoot), "ai-usage-worktrees", "live");
-const TICK_MS = 3000;
+const TICK_MS = 3000; // sample
+const POST_MS = 30000; // send the samples
 const SLOW_MS = 60000; // re-read the snapshot, Kimi and Codex
 if (!LIVE_URL || !TOKEN) throw new Error("LIVE_URL and LIVE_WRITE_TOKEN are required (reporter/secrets.local.json)");
 
@@ -188,9 +190,15 @@ function claudeSince() {
   return n;
 }
 
-// ---- Post -------------------------------------------------------------------
-let lastSent = "";
-async function post() {
+// ---- Sample and post ------------------------------------------------------------
+// A sample is taken every TICK_MS and kept only when the count or the agents
+// changed. The samples go to the Worker in one post every POST_MS, which lets its
+// Durable Object sleep between posts (the free tier caps how long it is awake per
+// day; a post every 3 s kept it awake around the clock). The site replays each
+// batch at its recorded pace, so the count still moves every few seconds.
+let pending = []; // { t, tok, agents, headline }
+let lastKept = null;
+function sample() {
   if (!state.base) return;
   const add = claudeSince() + state.kimi + state.codex;
   const headline = {
@@ -199,16 +207,29 @@ async function post() {
     totalTokens: state.base.totalTokens + add,
   };
   const agents = liveAgents();
-  const sig = `${headline.tokens2026}:${agents}`;
-  if (sig === lastSent) return;
+  if (lastKept && lastKept.tok === headline.tokens2026 && lastKept.agents === agents) return;
+  lastKept = { t: Date.now(), tok: headline.tokens2026, agents, headline };
+  pending.push(lastKept);
+  if (pending.length > 600) pending = pending.slice(-600);
+}
+
+async function post() {
+  if (!pending.length) return;
+  const batch = pending;
+  const last = batch[batch.length - 1];
   try {
     const r = await fetch(`${LIVE_URL}/update`, {
       method: "POST",
       headers: { Authorization: `Bearer ${TOKEN}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ headline, agents, machine: MACHINE }),
+      body: JSON.stringify({
+        headline: last.headline,
+        agents: last.agents,
+        machine: MACHINE,
+        samples: batch.slice(-200).map(({ t, tok, agents }) => ({ t, tok, agents })),
+      }),
       signal: AbortSignal.timeout(10000),
     });
-    if (r.ok) lastSent = sig;
+    if (r.ok) pending = pending.slice(batch.length);
     else log("post failed:", r.status);
   } catch (e) {
     log("post failed:", e.message);
@@ -219,18 +240,22 @@ async function post() {
 const t0 = Date.now();
 scanClaude(true);
 await refreshSlow();
-log(`started in ${Date.now() - t0} ms: ${files.size} transcripts, ${recent.size} recent messages; posting to ${LIVE_URL} every ${TICK_MS / 1000}s as ${MACHINE}`);
+log(`started in ${Date.now() - t0} ms: ${files.size} transcripts, ${recent.size} recent messages; sampling every ${TICK_MS / 1000}s, posting to ${LIVE_URL} every ${POST_MS / 1000}s as ${MACHINE}`);
+sample();
 await post();
 
-let busy = false;
+setInterval(() => {
+  scanClaude();
+  sample();
+}, TICK_MS);
+let posting = false;
 setInterval(async () => {
-  if (busy) return;
-  busy = true;
+  if (posting) return;
+  posting = true;
   try {
-    scanClaude();
     await post();
   } finally {
-    busy = false;
+    posting = false;
   }
-}, TICK_MS);
+}, POST_MS);
 setInterval(refreshSlow, SLOW_MS);
