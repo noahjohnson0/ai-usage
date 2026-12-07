@@ -24,6 +24,19 @@ export CLAUDE_CONFIG_DIR="$AI_USAGE_ARCHIVE/claude"
 export CODEX_HOME="$AI_USAGE_ARCHIVE/codex"
 export KIMI_CODE_HOME="$AI_USAGE_ARCHIVE/kimi"
 node reporter/collect.mjs
+# Other machines that run agents (AI_USAGE_REMOTES=pro16,studio): each keeps a
+# checkout at ~/repos/ai-usage, archives its own logs and collects its slice
+# over ssh. A host that does not answer keeps its last slice from main.
+for host in ${AI_USAGE_REMOTES//,/ }; do
+  tmp="data/machines/$host.json.tmp"
+  if ssh -o BatchMode=yes -o ConnectTimeout=10 -o ServerAliveInterval=15 -o ServerAliveCountMax=4 "$host" \
+    "export PATH=/opt/homebrew/bin:/usr/local/bin:\$PATH; cd ~/repos/ai-usage && git pull -q --ff-only origin main; node scripts/archive-logs.mjs >/dev/null && A=\$PWD/.archive && CLAUDE_CONFIG_DIR=\$A/claude CODEX_HOME=\$A/codex KIMI_CODE_HOME=\$A/kimi AI_USAGE_MACHINE=$host node reporter/collect.mjs >/dev/null && cat data/machines/$host.json" > "$tmp" && node -e 'JSON.parse(require("fs").readFileSync(process.argv[1]))' "$tmp"; then
+    mv "$tmp" "data/machines/$host.json"
+  else
+    rm -f "$tmp"
+    echo "remote $host: no fresh slice"
+  fi
+done
 node scripts/merge.mjs
 node scripts/render-svg.mjs
 git add data/machines public/usage.json public/card.svg
