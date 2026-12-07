@@ -5,7 +5,7 @@
 # - a launchd agent that keeps reporter/live-daemon.mjs running, which posts the
 #   snapshot plus everything logged since to the ai-usage-live Worker every 3 s.
 # The daemon needs LIVE_URL and LIVE_WRITE_TOKEN in reporter/secrets.local.json.
-#   AI_USAGE_MACHINE=m5 bash scripts/setup-live-mac.sh
+#   AI_USAGE_MACHINE=m5 AI_USAGE_NAS=nas-i7:/srv/ai-usage-archive bash scripts/setup-live-mac.sh
 set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -29,7 +29,7 @@ cat > "$PLIST" <<PL
   <array>
     <string>/bin/bash</string>
     <string>-c</string>
-    <string>AI_USAGE_MACHINE=$MACHINE bash "$WT/scripts/publish-live.sh" >> "$LOG" 2>&amp;1; tail -n 400 "$LOG" > "$LOG.tmp" &amp;&amp; mv "$LOG.tmp" "$LOG"</string>
+    <string>AI_USAGE_MACHINE=$MACHINE AI_USAGE_NAS=${AI_USAGE_NAS:-} bash "$WT/scripts/publish-live.sh" >> "$LOG" 2>&amp;1; tail -n 400 "$LOG" > "$LOG.tmp" &amp;&amp; mv "$LOG.tmp" "$LOG"</string>
   </array>
   <key>StartInterval</key><integer>$INTERVAL</integer>
   <key>RunAtLoad</key><true/>
