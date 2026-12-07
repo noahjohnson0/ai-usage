@@ -19,5 +19,5 @@ node scripts/render-svg.mjs
 git add data/machines public/usage.json public/card.svg
 git -c user.name="ai-usage-live" -c user.email="actions@users.noreply.github.com" \
   commit -q -m "data: live usage from $AI_USAGE_MACHINE"
-git push -q -f origin HEAD:data
+git push -q -f origin HEAD:refs/heads/data
 echo "published $(node -e 'console.log(require("./public/usage.json").headline.tokens2026)') tokens (2026) at $(date -u +%FT%TZ)"
