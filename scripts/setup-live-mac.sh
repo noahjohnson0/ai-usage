@@ -3,7 +3,7 @@
 # - a worktree on ~/repos/ai-usage-worktrees/live and a launchd agent that runs
 #   scripts/publish-live.sh every INTERVAL seconds (the 5-minute snapshot);
 # - a launchd agent that keeps reporter/live-daemon.mjs running, which posts the
-#   snapshot plus everything logged since to the ai-usage-live Worker every 3 s.
+#   snapshot plus everything logged since to the site's Realtime Database every 3 s.
 # The daemon needs LIVE_URL and LIVE_WRITE_TOKEN in reporter/secrets.local.json.
 #   AI_USAGE_MACHINE=m5 AI_USAGE_NAS=nas-i7:/srv/ai-usage-archive AI_USAGE_REMOTES=pro16 bash scripts/setup-live-mac.sh
 set -euo pipefail
