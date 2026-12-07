@@ -13,7 +13,7 @@
     "days": 124,
     "rateBeforePerDay": 207406756,
     "rateAfterPerDay": 386522910,
-    "recordedInGap": 1222529745,
+    "recordedInGap": 5906472764,
     "method": "linear between measured daily rates"
   },
   "tools": {
@@ -25,14 +25,14 @@
         "outputTokens": 0,
         "cacheCreationTokens": 0,
         "cacheReadTokens": 0,
-        "totalTokens": 35601109547
+        "totalTokens": 30917166528
       },
-      "totalTokens2026": 35601109547,
+      "totalTokens2026": 30917166528,
       "totalTokensMonth": 0,
       "models": [
         {
           "model": "estimated (unrecorded 2026-06-17 to 2026-10-18)",
-          "totalTokens": 35601109547
+          "totalTokens": 30917166528
         }
       ],
       "daily": []
