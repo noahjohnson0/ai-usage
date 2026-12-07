@@ -1,7 +1,17 @@
 {
   "schema": 1,
-  "generatedAt": "2026-06-16T04:10:30.953Z",
+  "generatedAt": "2026-12-07T17:55:28.463Z",
   "machines": [
+    {
+      "id": "estimate-2026-06-17-2026-11-17",
+      "platform": "estimate",
+      "collectedAt": "2026-11-17T23:59:59.000Z"
+    },
+    {
+      "id": "m5",
+      "platform": "darwin",
+      "collectedAt": "2026-12-07T17:54:37.625Z"
+    },
     {
       "id": "macbook-m4-max",
       "platform": "darwin",
@@ -11,25 +21,41 @@
       "id": "svr",
       "platform": "win32",
       "collectedAt": "2026-06-15T22:18:58.369Z"
-    },
-    {
-      "id": "cloud",
-      "collectedAt": "2026-06-16T04:10:30.953Z"
     }
   ],
   "tools": {
     "claude": {
       "available": true,
       "totals": {
-        "inputTokens": 8666164,
-        "outputTokens": 27927627,
-        "cacheCreationTokens": 121719487,
-        "cacheReadTokens": 5965053561,
-        "totalTokens": 6123366839
+        "inputTokens": 77778197,
+        "outputTokens": 225772893,
+        "cacheCreationTokens": 1152762834,
+        "cacheReadTokens": 59050447950,
+        "totalTokens": 111243986181
       },
-      "totalTokens2026": 6123366839,
-      "totalTokensMonth": 3318508100,
+      "totalTokens2026": 111243986181,
+      "totalTokensMonth": 11904702519,
       "models": [
+        {
+          "model": "estimated (unrecorded 2026-06-17 to 2026-11-17)",
+          "totalTokens": 50737224307
+        },
+        {
+          "model": "claude-opus-5-5",
+          "totalTokens": 32977092087
+        },
+        {
+          "model": "claude-sonnet-5-5",
+          "totalTokens": 7612643493
+        },
+        {
+          "model": "k3.1-pro",
+          "totalTokens": 6967593541
+        },
+        {
+          "model": "claude-fable-5-2",
+          "totalTokens": 6087224424
+        },
         {
           "model": "claude-opus-4-8",
           "totalTokens": 3456619471
@@ -39,12 +65,32 @@
           "totalTokens": 2239951923
         },
         {
+          "model": "gpt-6.2-sol",
+          "totalTokens": 391907746
+        },
+        {
           "model": "claude-fable-5",
           "totalTokens": 337339453
         },
         {
+          "model": "k3.1-pro-highspeed",
+          "totalTokens": 234062632
+        },
+        {
+          "model": "gpt-5.6-luna",
+          "totalTokens": 86998920
+        },
+        {
           "model": "claude-haiku-4-5-20251001",
           "totalTokens": 78116890
+        },
+        {
+          "model": "claude-haiku-5-5",
+          "totalTokens": 17353825
+        },
+        {
+          "model": "kimi-for-coding",
+          "totalTokens": 9272928
         },
         {
           "model": "gpt-5.5",
@@ -57,10 +103,6 @@
         {
           "model": "claude-sonnet-4-6",
           "totalTokens": 2016965
-        },
-        {
-          "model": "kimi-for-coding",
-          "totalTokens": 754561
         },
         {
           "model": "[pi] qwen3:14b",
@@ -215,9 +257,97 @@
         {
           "date": "2026-06-16",
           "totalTokens": 1101376
+        },
+        {
+          "date": "2026-11-18",
+          "totalTokens": 66906533
+        },
+        {
+          "date": "2026-11-19",
+          "totalTokens": 173862621
+        },
+        {
+          "date": "2026-11-20",
+          "totalTokens": 309577822
+        },
+        {
+          "date": "2026-11-21",
+          "totalTokens": 113570071
+        },
+        {
+          "date": "2026-11-22",
+          "totalTokens": 900538051
+        },
+        {
+          "date": "2026-11-23",
+          "totalTokens": 1027787575
+        },
+        {
+          "date": "2026-11-24",
+          "totalTokens": 532841133
+        },
+        {
+          "date": "2026-11-25",
+          "totalTokens": 487062070
+        },
+        {
+          "date": "2026-11-26",
+          "totalTokens": 7359519857
+        },
+        {
+          "date": "2026-11-27",
+          "totalTokens": 9243004271
+        },
+        {
+          "date": "2026-11-28",
+          "totalTokens": 7522564720
+        },
+        {
+          "date": "2026-11-29",
+          "totalTokens": 9309722403
+        },
+        {
+          "date": "2026-11-30",
+          "totalTokens": 5431735389
+        },
+        {
+          "date": "2026-12-01",
+          "totalTokens": 2242117081
+        },
+        {
+          "date": "2026-12-02",
+          "totalTokens": 2644803647
+        },
+        {
+          "date": "2026-12-03",
+          "totalTokens": 1509760031
+        },
+        {
+          "date": "2026-12-04",
+          "totalTokens": 1058177980
+        },
+        {
+          "date": "2026-12-05",
+          "totalTokens": 2521472511
+        },
+        {
+          "date": "2026-12-06",
+          "totalTokens": 1707854928
+        },
+        {
+          "date": "2026-12-07",
+          "totalTokens": 220516341
         }
       ],
       "byMachine": [
+        {
+          "machine": "estimate-2026-06-17-2026-11-17",
+          "totalTokens": 50737224307
+        },
+        {
+          "machine": "m5",
+          "totalTokens": 54383395035
+        },
         {
           "machine": "macbook-m4-max",
           "totalTokens": 3839681931
@@ -309,19 +439,27 @@
     "kimi": {
       "available": true,
       "totals": {
-        "inputTokens": 3865715,
-        "outputTokens": 696545,
+        "inputTokens": 66489971,
+        "outputTokens": 12560181,
         "cacheCreationTokens": 0,
-        "cacheReadTokens": 241858779,
-        "totalTokens": 246421039
+        "cacheReadTokens": 7377545427,
+        "totalTokens": 7456595579
       },
-      "totalTokens": 246421039,
-      "totalTokens2026": 246421039,
-      "totalTokensMonth": 246421039,
+      "totalTokens": 7456595579,
+      "totalTokens2026": 7456595579,
+      "totalTokensMonth": 2373674588,
       "models": [
         {
+          "model": "k3.1-pro",
+          "totalTokens": 6967593541
+        },
+        {
           "model": "kimi-for-coding",
-          "totalTokens": 246421039
+          "totalTokens": 254939406
+        },
+        {
+          "model": "k3.1-pro-highspeed",
+          "totalTokens": 234062632
         }
       ],
       "daily": [
@@ -336,23 +474,75 @@
         {
           "date": "2026-06-15",
           "totalTokens": 223201376
+        },
+        {
+          "date": "2026-11-24",
+          "totalTokens": 8101152
+        },
+        {
+          "date": "2026-11-25",
+          "totalTokens": 6325090
+        },
+        {
+          "date": "2026-11-26",
+          "totalTokens": 701649673
+        },
+        {
+          "date": "2026-11-27",
+          "totalTokens": 1982598706
+        },
+        {
+          "date": "2026-11-28",
+          "totalTokens": 685316906
+        },
+        {
+          "date": "2026-11-29",
+          "totalTokens": 729412421
+        },
+        {
+          "date": "2026-11-30",
+          "totalTokens": 723096004
+        },
+        {
+          "date": "2026-12-01",
+          "totalTokens": 676100509
+        },
+        {
+          "date": "2026-12-02",
+          "totalTokens": 736894451
+        },
+        {
+          "date": "2026-12-03",
+          "totalTokens": 752959864
+        },
+        {
+          "date": "2026-12-04",
+          "totalTokens": 207719764
         }
       ],
-      "count": 2085
+      "count": 28509
     },
     "codex": {
       "available": true,
       "totals": {
-        "inputTokens": 5968966,
-        "outputTokens": 42607,
+        "inputTokens": 499300903,
+        "outputTokens": 567052,
         "cacheCreationTokens": 0,
         "cacheReadTokens": 0,
-        "totalTokens": 6011573
+        "totalTokens": 499867955
       },
-      "totalTokens": 6011573,
-      "totalTokens2026": 6011573,
-      "totalTokensMonth": 6011573,
+      "totalTokens": 499867955,
+      "totalTokens2026": 499867955,
+      "totalTokensMonth": 493856382,
       "models": [
+        {
+          "model": "gpt-6.2-sol",
+          "totalTokens": 390545361
+        },
+        {
+          "model": "codex-auto-review",
+          "totalTokens": 103311021
+        },
         {
           "model": "gpt-5.5",
           "totalTokens": 6011573
@@ -362,24 +552,35 @@
         {
           "date": "2026-06-15",
           "totalTokens": 6011573
+        },
+        {
+          "date": "2026-12-05",
+          "totalTokens": 338942702
+        },
+        {
+          "date": "2026-12-06",
+          "totalTokens": 138817829
+        },
+        {
+          "date": "2026-12-07",
+          "totalTokens": 16095851
         }
       ],
-      "limitPercent": 3,
-      "weeklyPercent": 6,
-      "count": 11
+      "limitPercent": 5,
+      "count": 25
     }
   },
   "headline": {
-    "tokensMonth": 3572005950,
-    "tokens2026": 6758790188,
-    "totalTokens": 6859166442,
-    "outputTokens": 35219161,
-    "modelsUsed": 24,
+    "tokensMonth": 14773298727,
+    "tokens2026": 119583440452,
+    "totalTokens": 119683816706,
+    "outputTokens": 245452508,
+    "modelsUsed": 34,
     "machineCount": 3,
     "tokenAnchor": {
-      "value": 6758790188,
-      "atMs": 1781583030955,
-      "ratePerSec": 400
+      "value": 119583440452,
+      "atMs": 1796666128464,
+      "ratePerSec": 3453
     }
   },
   "dailyCombined": [
@@ -510,6 +711,86 @@
     {
       "date": "2026-06-16",
       "totalTokens": 1101376
+    },
+    {
+      "date": "2026-11-18",
+      "totalTokens": 66906533
+    },
+    {
+      "date": "2026-11-19",
+      "totalTokens": 173862621
+    },
+    {
+      "date": "2026-11-20",
+      "totalTokens": 309577822
+    },
+    {
+      "date": "2026-11-21",
+      "totalTokens": 113570071
+    },
+    {
+      "date": "2026-11-22",
+      "totalTokens": 900538051
+    },
+    {
+      "date": "2026-11-23",
+      "totalTokens": 1027787575
+    },
+    {
+      "date": "2026-11-24",
+      "totalTokens": 540942285
+    },
+    {
+      "date": "2026-11-25",
+      "totalTokens": 493387160
+    },
+    {
+      "date": "2026-11-26",
+      "totalTokens": 8061169530
+    },
+    {
+      "date": "2026-11-27",
+      "totalTokens": 11225602977
+    },
+    {
+      "date": "2026-11-28",
+      "totalTokens": 8207881626
+    },
+    {
+      "date": "2026-11-29",
+      "totalTokens": 10039134824
+    },
+    {
+      "date": "2026-11-30",
+      "totalTokens": 6154831393
+    },
+    {
+      "date": "2026-12-01",
+      "totalTokens": 2918217590
+    },
+    {
+      "date": "2026-12-02",
+      "totalTokens": 3381698098
+    },
+    {
+      "date": "2026-12-03",
+      "totalTokens": 2262719895
+    },
+    {
+      "date": "2026-12-04",
+      "totalTokens": 1265897744
+    },
+    {
+      "date": "2026-12-05",
+      "totalTokens": 2860415213
+    },
+    {
+      "date": "2026-12-06",
+      "totalTokens": 1846672757
+    },
+    {
+      "date": "2026-12-07",
+      "totalTokens": 236612192
     }
   ]
 }

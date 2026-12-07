@@ -1,0 +1,270 @@
+{
+  "schema": 1,
+  "machine": {
+    "id": "m5",
+    "hostname": "m5",
+    "platform": "darwin",
+    "arch": "arm64"
+  },
+  "collectedAt": "2026-12-07T17:54:37.625Z",
+  "tools": {
+    "claude": {
+      "available": true,
+      "source": "local:ccusage",
+      "totals": {
+        "inputTokens": 69112033,
+        "outputTokens": 197845266,
+        "cacheCreationTokens": 1031043347,
+        "cacheReadTokens": 53085394389,
+        "totalTokens": 54383395035
+      },
+      "totalTokens2026": 54383395035,
+      "totalTokensMonth": 11904702519,
+      "models": [
+        {
+          "model": "claude-opus-5-5",
+          "totalTokens": 32977092087
+        },
+        {
+          "model": "claude-sonnet-5-5",
+          "totalTokens": 7612643493
+        },
+        {
+          "model": "k3.1-pro",
+          "totalTokens": 6967593541
+        },
+        {
+          "model": "claude-fable-5-2",
+          "totalTokens": 6087224424
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "totalTokens": 391907746
+        },
+        {
+          "model": "k3.1-pro-highspeed",
+          "totalTokens": 234062632
+        },
+        {
+          "model": "gpt-5.6-luna",
+          "totalTokens": 86998920
+        },
+        {
+          "model": "claude-haiku-5-5",
+          "totalTokens": 17353825
+        },
+        {
+          "model": "kimi-for-coding",
+          "totalTokens": 8518367
+        }
+      ],
+      "daily": [
+        {
+          "date": "2026-11-18",
+          "totalTokens": 66906533
+        },
+        {
+          "date": "2026-11-19",
+          "totalTokens": 173862621
+        },
+        {
+          "date": "2026-11-20",
+          "totalTokens": 309577822
+        },
+        {
+          "date": "2026-11-21",
+          "totalTokens": 113570071
+        },
+        {
+          "date": "2026-11-22",
+          "totalTokens": 900538051
+        },
+        {
+          "date": "2026-11-23",
+          "totalTokens": 1027787575
+        },
+        {
+          "date": "2026-11-24",
+          "totalTokens": 532841133
+        },
+        {
+          "date": "2026-11-25",
+          "totalTokens": 487062070
+        },
+        {
+          "date": "2026-11-26",
+          "totalTokens": 7359519857
+        },
+        {
+          "date": "2026-11-27",
+          "totalTokens": 9243004271
+        },
+        {
+          "date": "2026-11-28",
+          "totalTokens": 7522564720
+        },
+        {
+          "date": "2026-11-29",
+          "totalTokens": 9309722403
+        },
+        {
+          "date": "2026-11-30",
+          "totalTokens": 5431735389
+        },
+        {
+          "date": "2026-12-01",
+          "totalTokens": 2242117081
+        },
+        {
+          "date": "2026-12-02",
+          "totalTokens": 2644803647
+        },
+        {
+          "date": "2026-12-03",
+          "totalTokens": 1509760031
+        },
+        {
+          "date": "2026-12-04",
+          "totalTokens": 1058177980
+        },
+        {
+          "date": "2026-12-05",
+          "totalTokens": 2521472511
+        },
+        {
+          "date": "2026-12-06",
+          "totalTokens": 1707854928
+        },
+        {
+          "date": "2026-12-07",
+          "totalTokens": 220516341
+        }
+      ],
+      "days": 20
+    },
+    "cursor": {
+      "available": false,
+      "note": "cursor state.vscdb not found on this machine"
+    },
+    "openrouter": {
+      "available": false,
+      "note": "OPENROUTER_API_KEY not set"
+    },
+    "kimi": {
+      "available": true,
+      "source": "local:kimi-code-wire",
+      "totals": {
+        "inputTokens": 62624256,
+        "outputTokens": 11863636,
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 7135686648,
+        "totalTokens": 7210174540
+      },
+      "totalTokens": 7210174540,
+      "totalTokens2026": 7210174540,
+      "totalTokensMonth": 2373674588,
+      "models": [
+        {
+          "model": "k3.1-pro",
+          "totalTokens": 6967593541
+        },
+        {
+          "model": "k3.1-pro-highspeed",
+          "totalTokens": 234062632
+        },
+        {
+          "model": "kimi-for-coding",
+          "totalTokens": 8518367
+        }
+      ],
+      "daily": [
+        {
+          "date": "2026-11-24",
+          "totalTokens": 8101152
+        },
+        {
+          "date": "2026-11-25",
+          "totalTokens": 6325090
+        },
+        {
+          "date": "2026-11-26",
+          "totalTokens": 701649673
+        },
+        {
+          "date": "2026-11-27",
+          "totalTokens": 1982598706
+        },
+        {
+          "date": "2026-11-28",
+          "totalTokens": 685316906
+        },
+        {
+          "date": "2026-11-29",
+          "totalTokens": 729412421
+        },
+        {
+          "date": "2026-11-30",
+          "totalTokens": 723096004
+        },
+        {
+          "date": "2026-12-01",
+          "totalTokens": 676100509
+        },
+        {
+          "date": "2026-12-02",
+          "totalTokens": 736894451
+        },
+        {
+          "date": "2026-12-03",
+          "totalTokens": 752959864
+        },
+        {
+          "date": "2026-12-04",
+          "totalTokens": 207719764
+        }
+      ],
+      "turns": 26424
+    },
+    "codex": {
+      "available": true,
+      "source": "local:codex-rollouts",
+      "totals": {
+        "inputTokens": 493331937,
+        "cachedInputTokens": 486818944,
+        "outputTokens": 524445,
+        "reasoningOutputTokens": 184734,
+        "totalTokens": 493856382
+      },
+      "totalTokens": 493856382,
+      "totalTokens2026": 493856382,
+      "totalTokensMonth": 493856382,
+      "models": [
+        {
+          "model": "gpt-6.2-sol",
+          "totalTokens": 390545361
+        },
+        {
+          "model": "codex-auto-review",
+          "totalTokens": 103311021
+        }
+      ],
+      "daily": [
+        {
+          "date": "2026-12-05",
+          "totalTokens": 338942702
+        },
+        {
+          "date": "2026-12-06",
+          "totalTokens": 138817829
+        },
+        {
+          "date": "2026-12-07",
+          "totalTokens": 16095851
+        }
+      ],
+      "limitPercent": 5,
+      "weeklyPercent": null,
+      "sessions": 14
+    }
+  }
+}
