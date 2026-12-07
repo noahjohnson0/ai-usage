@@ -4,25 +4,27 @@
 // daily rates, one before and one after the gap, so it is labelled as an estimate
 // in the model list and never presented as measured data.
 //
-// usage: node scripts/make-estimate.mjs <from YYYY-MM-DD> <to YYYY-MM-DD> <rateBefore/day> <rateAfter/day>
+// usage: node scripts/make-estimate.mjs <from> <to> <rateBefore/day> <rateAfter/day> [recordedInGap]
+// recordedInGap: tokens some slice already recorded inside the window; subtracted
+// so those days are not counted twice.
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const [from, to, before, after] = process.argv.slice(2);
+const [from, to, before, after, recorded = 0] = process.argv.slice(2);
 if (!from || !to || !before || !after) {
   console.error("usage: make-estimate.mjs <from> <to> <rateBefore/day> <rateAfter/day>");
   process.exit(2);
 }
 const days = Math.round((Date.parse(to) - Date.parse(from)) / 86400000) + 1;
-const total = Math.round(((Number(before) + Number(after)) / 2) * days);
+const total = Math.max(0, Math.round(((Number(before) + Number(after)) / 2) * days - Number(recorded)));
 const repoRoot = path.resolve(fileURLToPath(import.meta.url), "../..");
 const id = `estimate-${from}-${to}`;
 const slice = {
   schema: 1,
   machine: { id, hostname: "estimate", platform: "estimate", arch: "none" },
   collectedAt: new Date(Date.parse(to) + 86399000).toISOString(),
-  estimate: { from, to, days, rateBeforePerDay: Number(before), rateAfterPerDay: Number(after), method: "linear between measured daily rates" },
+  estimate: { from, to, days, rateBeforePerDay: Number(before), rateAfterPerDay: Number(after), recordedInGap: Number(recorded), method: "linear between measured daily rates" },
   tools: {
     claude: {
       available: true,
