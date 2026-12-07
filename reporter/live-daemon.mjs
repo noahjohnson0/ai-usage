@@ -74,7 +74,9 @@ function countLine(line) {
   const n =
     (u.input_tokens || 0) + (u.output_tokens || 0) + (u.cache_creation_input_tokens || 0) + (u.cache_read_input_tokens || 0);
   recent.set(key, { at, n });
+  if (fresh) fresh.push({ at, n });
 }
+let fresh = null; // messages counted since the last sample (null during the first scan)
 
 // Live agents: a session (or subagent) transcript written in the last 90 s.
 const ACTIVE_MS = 90_000;
@@ -191,14 +193,24 @@ function claudeSince() {
 }
 
 // ---- Sample and post ------------------------------------------------------------
-// A sample is taken every TICK_MS and kept only when the count or the agents
-// changed. The samples go to the Worker in one post every POST_MS, which lets its
-// Durable Object sleep between posts (the free tier caps how long it is awake per
-// day; a post every 3 s kept it awake around the clock). The site replays each
-// batch at its recorded pace, so the count still moves every few seconds.
-let pending = []; // { t, tok, agents, headline }
+// Every TICK_MS the daemon reads the logs and adds one sample per new Claude
+// response, stamped with the time the response was logged, so the site's count
+// steps when the real responses landed rather than on a fixed beat. Kimi, Codex
+// and agent-count changes get a sample stamped now. The samples go to the Worker
+// in one post every POST_MS, which lets its Durable Object sleep between posts
+// (the free tier caps how long it is awake per day; a post every 3 s kept it
+// awake around the clock). The site replays each batch at its recorded pace.
+let pending = []; // { t, tok, agents }
 let lastKept = null;
+let lastHeadline = null;
+function keep(t, tok, agents) {
+  t = Math.max(t, lastKept?.t ?? 0); // keep the replay in order
+  lastKept = { t, tok, agents };
+  pending.push(lastKept);
+}
 function sample() {
+  const got = fresh || [];
+  fresh = [];
   if (!state.base) return;
   const add = claudeSince() + state.kimi + state.codex;
   const headline = {
@@ -207,16 +219,20 @@ function sample() {
     totalTokens: state.base.totalTokens + add,
   };
   const agents = liveAgents();
-  if (lastKept && lastKept.tok === headline.tokens2026 && lastKept.agents === agents) return;
-  lastKept = { t: Date.now(), tok: headline.tokens2026, agents, headline };
-  pending.push(lastKept);
+  const now = Date.now();
+  const msgs = got.filter((m) => m.at > state.since && m.at <= now).sort((a, b) => a.at - b.at);
+  let tok = headline.tokens2026 - msgs.reduce((s, m) => s + m.n, 0);
+  if (lastKept && tok > lastKept.tok) keep(now - 1, tok, agents); // Kimi or Codex moved
+  for (const m of msgs) keep(m.at, (tok += m.n), agents);
+  if (!lastKept || lastKept.tok !== headline.tokens2026 || lastKept.agents !== agents) keep(now, headline.tokens2026, agents);
+  lastHeadline = headline;
   if (pending.length > 600) pending = pending.slice(-600);
 }
 
 async function post() {
   if (!pending.length) return;
   const batch = pending;
-  const last = batch[batch.length - 1];
+  const last = { ...batch[batch.length - 1], headline: lastHeadline };
   try {
     const r = await fetch(`${LIVE_URL}/update`, {
       method: "POST",
