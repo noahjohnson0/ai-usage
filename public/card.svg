@@ -25,7 +25,7 @@
   <g class="card">
     <text x="20" y="32" class="title">AI Coding Usage</text>
     <text x="477" y="20" class="sub" text-anchor="end">updated 2026-12-07</text>
-    <text x="477" y="33" class="sub" text-anchor="end">5 machines</text>
+    <text x="477" y="33" class="sub" text-anchor="end">3 machines</text>
 
     <g class="pop" style="animation-delay:.05s">
       <text x="20" y="64" class="big">107.52B</text>

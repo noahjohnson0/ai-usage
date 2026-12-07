@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-07T18:00:36.412Z",
+  "generatedAt": "2026-12-07T18:17:01.227Z",
   "machines": [
     {
       "id": "m5",
@@ -8,19 +8,9 @@
       "collectedAt": "2026-12-07T17:54:37.625Z"
     },
     {
-      "id": "macbook-m4-max",
-      "platform": "darwin",
-      "collectedAt": "2026-06-16T04:10:17.649Z"
-    },
-    {
       "id": "max",
       "platform": "darwin",
       "collectedAt": "2026-12-07T17:56:24.583Z"
-    },
-    {
-      "id": "svr-2026-06-16-on",
-      "platform": "win32",
-      "collectedAt": "2026-12-07T17:58:44.722Z"
     },
     {
       "id": "svr",
@@ -626,7 +616,7 @@
           "totalTokens": 54383395035
         },
         {
-          "machine": "macbook-m4-max",
+          "machine": "max",
           "totalTokens": 3839681931
         },
         {
@@ -634,7 +624,7 @@
           "totalTokens": 26261709778
         },
         {
-          "machine": "svr-2026-06-16-on",
+          "machine": "svr",
           "totalTokens": 4994643834
         },
         {
@@ -714,7 +704,7 @@
         }
       ],
       "collectedAt": "2026-06-16T04:10:17.649Z",
-      "machine": "macbook-m4-max"
+      "machine": "max"
     },
     "openrouter": {
       "available": true,
@@ -990,10 +980,10 @@
     "totalTokens": 107618002597,
     "outputTokens": 325734468,
     "modelsUsed": 47,
-    "machineCount": 5,
+    "machineCount": 3,
     "tokenAnchor": {
-      "value": 107517626343,
-      "atMs": 1796666436413,
+      "value": 107520683206,
+      "atMs": 1796667421227,
       "ratePerSec": 3104
     }
   },

@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "machine": {
-    "id": "svr-2026-06-16-on",
+    "id": "svr",
     "hostname": "svr",
     "platform": "win32",
     "arch": "x64"
