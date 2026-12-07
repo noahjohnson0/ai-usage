@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "machine": {
-    "id": "macbook-m4-max",
+    "id": "max",
     "hostname": "Noahs-MacBook-Pro.local",
     "platform": "darwin",
     "arch": "arm64"

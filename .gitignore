@@ -9,3 +9,4 @@ public/_*
 reporter/secrets.local.json
 
 scripts/last-run.log
+.live.log*

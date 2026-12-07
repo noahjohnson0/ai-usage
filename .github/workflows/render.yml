@@ -6,6 +6,7 @@ name: render
 # updates even if no machine reported.
 on:
   push:
+    branches: [main]
     paths:
       - "data/machines/**"
       - "scripts/**"

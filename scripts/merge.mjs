@@ -154,7 +154,7 @@ if (process.env.OPENROUTER_API_KEY || process.env.OPENROUTER_PROVISIONING_KEY) {
 const merged = {
   schema: 1,
   generatedAt: new Date().toISOString(),
-  machines: slices.map((s) => ({ id: s.machine.id, platform: s.machine.platform, collectedAt: s.collectedAt })),
+  machines: [...new Map(slices.map((s) => [s.machine.id, { id: s.machine.id, platform: s.machine.platform, collectedAt: s.collectedAt }])).values()],
   tools: {
     claude: mergeClaude(slices),
     cursor: mostRecent(slices, "cursor"),
