@@ -30,12 +30,15 @@ git add data/machines public/usage.json public/card.svg
 git -c user.name="ai-usage-live" -c user.email="actions@users.noreply.github.com" \
   commit -q -m "data: live usage from $AI_USAGE_MACHINE"
 git push -q -f origin HEAD:refs/heads/data
-# Offsite copy of the archive, at most once an hour. Append-only: no --delete.
+# Offsite copy of the archive, at most once an hour, in the background so a
+# slow upload never delays publishing. Append-only: no --delete. A lock dir
+# keeps two copies from running at once.
 if [ -n "${AI_USAGE_NAS:-}" ]; then
   STAMP="$AI_USAGE_ARCHIVE/.nas-sync"
-  if [ -z "$(find "$STAMP" -mmin -60 2>/dev/null)" ]; then
-    rsync -a --timeout=120 -e "ssh -o BatchMode=yes -o ConnectTimeout=10" \
-      "$AI_USAGE_ARCHIVE/" "$AI_USAGE_NAS/$AI_USAGE_MACHINE/" && touch "$STAMP"
+  LOCK="$AI_USAGE_ARCHIVE/.nas-sync.lock"
+  if [ -z "$(find "$STAMP" -mmin -60 2>/dev/null)" ] && mkdir "$LOCK" 2>/dev/null; then
+    nohup bash -c 'rsync -a --timeout=300 -e "ssh -o BatchMode=yes -o ConnectTimeout=10" "$1/" "$2/$3/" && touch "$1/.nas-sync"; rmdir "$1/.nas-sync.lock"' \
+      _ "$AI_USAGE_ARCHIVE" "$AI_USAGE_NAS" "$AI_USAGE_MACHINE" >/dev/null 2>&1 &
   fi
 fi
 
