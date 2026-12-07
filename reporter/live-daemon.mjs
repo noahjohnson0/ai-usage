@@ -37,7 +37,7 @@ function claudeDirs() {
   return [...new Set(dirs.map((d) => fs.realpathSync(d)))];
 }
 
-function* walk(dir) {
+function* walk(dir, want = (name) => name.endsWith(".jsonl")) {
   let entries;
   try {
     entries = fs.readdirSync(dir, { withFileTypes: true });
@@ -46,8 +46,8 @@ function* walk(dir) {
   }
   for (const e of entries) {
     const p = path.join(dir, e.name);
-    if (e.isDirectory()) yield* walk(p);
-    else if (e.name.endsWith(".jsonl")) yield p;
+    if (e.isDirectory()) yield* walk(p, want);
+    else if (want(e.name)) yield p;
   }
 }
 
@@ -74,6 +74,10 @@ function countLine(line) {
   recent.set(key, { at, n });
 }
 
+// Live agents: a session (or subagent) transcript written in the last 90 s.
+const ACTIVE_MS = 90_000;
+const lastWrite = new Map(); // path -> mtimeMs
+
 function readNew(file, skipExisting) {
   let st;
   try {
@@ -81,6 +85,7 @@ function readNew(file, skipExisting) {
   } catch {
     return;
   }
+  lastWrite.set(file, st.mtimeMs);
   let f = files.get(file);
   if (!f) {
     f = { offset: skipExisting ? st.size : 0, rest: "" };
@@ -123,6 +128,35 @@ function scanClaude(first = false) {
   for (const [k, v] of recent) if (v.at < cutoff) recent.delete(k);
 }
 
+// Kimi and Codex sessions count as live agents too.
+function otherActiveSessions(now) {
+  let n = 0;
+  const roots = [
+    path.join(process.env.CODEX_HOME || path.join(os.homedir(), ".codex"), "sessions"),
+    path.join(process.env.KIMI_CODE_HOME || path.join(os.homedir(), ".kimi-code"), "sessions"),
+  ];
+  for (const root of roots) {
+    for (const f of walk(root, (name) => name.endsWith(".jsonl"))) {
+      try {
+        if (now - fs.statSync(f).mtimeMs < ACTIVE_MS) n++;
+      } catch {
+        /* gone */
+      }
+    }
+  }
+  return n;
+}
+
+function liveAgents() {
+  const now = Date.now();
+  let n = 0;
+  for (const [f, t] of lastWrite) {
+    if (now - t < ACTIVE_MS) n++;
+    else if (now - t > KEEP_MS) lastWrite.delete(f);
+  }
+  return n + otherActiveSessions(now);
+}
+
 // ---- Snapshot, Kimi and Codex ---------------------------------------------------
 const state = { base: null, since: 0, kimi: 0, codex: 0 };
 
@@ -155,7 +189,7 @@ function claudeSince() {
 }
 
 // ---- Post -------------------------------------------------------------------
-let lastSent = -1;
+let lastSent = "";
 async function post() {
   if (!state.base) return;
   const add = claudeSince() + state.kimi + state.codex;
@@ -164,15 +198,17 @@ async function post() {
     tokensMonth: state.base.tokensMonth + add,
     totalTokens: state.base.totalTokens + add,
   };
-  if (headline.tokens2026 === lastSent) return;
+  const agents = liveAgents();
+  const sig = `${headline.tokens2026}:${agents}`;
+  if (sig === lastSent) return;
   try {
     const r = await fetch(`${LIVE_URL}/update`, {
       method: "POST",
       headers: { Authorization: `Bearer ${TOKEN}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ headline, machine: MACHINE }),
+      body: JSON.stringify({ headline, agents, machine: MACHINE }),
       signal: AbortSignal.timeout(10000),
     });
-    if (r.ok) lastSent = headline.tokens2026;
+    if (r.ok) lastSent = sig;
     else log("post failed:", r.status);
   } catch (e) {
     log("post failed:", e.message);

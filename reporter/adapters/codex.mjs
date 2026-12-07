@@ -1,6 +1,7 @@
 import os from "node:os";
 import path from "node:path";
 import fs from "node:fs";
+import zlib from "node:zlib";
 
 // Codex (ChatGPT plan) has no usage API, BUT the Codex CLI writes session
 // "rollout" JSONL under ~/.codex/sessions/**, and each carries cumulative
@@ -23,14 +24,18 @@ function* walkJsonl(dir) {
   for (const e of entries) {
     const p = path.join(dir, e.name);
     if (e.isDirectory()) yield* walkJsonl(p);
-    else if (e.name.endsWith(".jsonl")) yield p;
+    else if (e.name.endsWith(".jsonl") || e.name.endsWith(".jsonl.zst")) yield p;
   }
 }
 
 export async function collectCodex() {
   const dir = sessionsDir();
   if (!fs.existsSync(dir)) return { available: false, note: "no codex sessions on this machine" };
-  const files = [...walkJsonl(dir)];
+  // Codex compresses older rollouts to .jsonl.zst. Read those too, and count a
+  // session once if both forms exist.
+  const all = [...walkJsonl(dir)];
+  const plain = new Set(all.filter((f) => f.endsWith(".jsonl")));
+  const files = all.filter((f) => !(f.endsWith(".zst") && plain.has(f.slice(0, -4))));
   if (!files.length) return { available: false, note: "no codex rollout files" };
 
   const monthStart = new Date().toISOString().slice(0, 7) + "-01";
@@ -46,7 +51,9 @@ export async function collectCodex() {
   for (const f of files) {
     let lines;
     try {
-      lines = fs.readFileSync(f, "utf8").split("\n");
+      const raw = fs.readFileSync(f);
+      if (f.endsWith(".zst") && !zlib.zstdDecompressSync) continue; // needs Node 22.15+
+      lines = (f.endsWith(".zst") ? zlib.zstdDecompressSync(raw) : raw).toString("utf8").split("\n");
     } catch {
       continue;
     }

@@ -1,11 +1,13 @@
 // Live AI-usage counter for nanlives.com.
 //
-//   POST /update   (Authorization: Bearer WRITE_TOKEN) body: { headline, machine, at }
+//   POST /update   (Authorization: Bearer WRITE_TOKEN) body: { headline, agents, machine }
 //   GET  /         latest headline as JSON
 //   GET  /ws       WebSocket: sends the latest headline on connect and on every update
 //
 // One Durable Object holds the latest measured headline and fans updates out to
-// every connected browser. Measured numbers only: the daemon on the machine that
+// every connected browser, with a per-minute history of the last hour (2026
+// total at the end of each minute and the most agents seen in it) for the
+// header sparkline. Measured numbers only: the daemon on the machine that
 // runs the agents sends totals it read from local logs; nothing here projects.
 const ORIGINS = ["https://nanlives.com", "https://www.nanlives.com"];
 
@@ -27,7 +29,7 @@ export default {
     } else if (!(req.method === "GET" && (url.pathname === "/" || url.pathname === "/ws"))) {
       return new Response("not found", { status: 404 });
     }
-    const stub = env.COUNTER.get(env.COUNTER.idFromName("live"));
+    const stub = env.COUNTER.get(env.COUNTER.idFromName("live-v2"));
     const res = await stub.fetch(req);
     if (url.pathname === "/ws") return res;
     const h = new Headers(res.headers);
@@ -68,8 +70,18 @@ export class Counter {
       // The 2026 total never goes down; a reader restart that re-counts slightly
       // lower is held at the previous value until real usage passes it.
       const tokens2026 = Math.max(h.tokens2026, prev?.tokens2026 || 0);
+      const agents = Number.isFinite(body.agents) ? Math.max(0, Math.min(999, Math.round(body.agents))) : 0;
+      const minute = Math.floor(Date.now() / 60000);
+      const history = (prev?.history || []).filter((e) => e.m > minute - 60);
+      const last = history[history.length - 1];
+      if (last && last.m === minute) {
+        last.tok = tokens2026;
+        last.agents = Math.max(last.agents, agents);
+      } else history.push({ m: minute, tok: tokens2026, agents });
       const cur = {
         tokens2026,
+        agents,
+        history,
         tokensMonth: Math.max(0, Math.round(h.tokensMonth || 0)),
         totalTokens: Math.max(h.totalTokens || 0, tokens2026),
         machine: String(body.machine || "").slice(0, 40),

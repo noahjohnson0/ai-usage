@@ -13,6 +13,16 @@ export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
 
 git fetch -q origin main
 git reset -q --hard origin/main
+
+# Archive the agent logs (hard links, kept forever) and collect from the archive,
+# so a tool pruning its own logs never lowers the totals. The archive lives in
+# the main checkout, which this worktree shares a git dir with.
+MAIN="$(cd "$(git rev-parse --path-format=absolute --git-common-dir)/.." && pwd)"
+export AI_USAGE_ARCHIVE="${AI_USAGE_ARCHIVE:-$MAIN/.archive}"
+node scripts/archive-logs.mjs
+export CLAUDE_CONFIG_DIR="$AI_USAGE_ARCHIVE/claude"
+export CODEX_HOME="$AI_USAGE_ARCHIVE/codex"
+export KIMI_CODE_HOME="$AI_USAGE_ARCHIVE/kimi"
 node reporter/collect.mjs
 node scripts/merge.mjs
 node scripts/render-svg.mjs
@@ -20,4 +30,13 @@ git add data/machines public/usage.json public/card.svg
 git -c user.name="ai-usage-live" -c user.email="actions@users.noreply.github.com" \
   commit -q -m "data: live usage from $AI_USAGE_MACHINE"
 git push -q -f origin HEAD:refs/heads/data
+# Offsite copy of the archive, at most once an hour. Append-only: no --delete.
+if [ -n "${AI_USAGE_NAS:-}" ]; then
+  STAMP="$AI_USAGE_ARCHIVE/.nas-sync"
+  if [ -z "$(find "$STAMP" -mmin -60 2>/dev/null)" ]; then
+    rsync -a --timeout=120 -e "ssh -o BatchMode=yes -o ConnectTimeout=10" \
+      "$AI_USAGE_ARCHIVE/" "$AI_USAGE_NAS/$AI_USAGE_MACHINE/" && touch "$STAMP"
+  fi
+fi
+
 echo "published $(node -e 'console.log(require("./public/usage.json").headline.tokens2026)') tokens (2026) at $(date -u +%FT%TZ)"
