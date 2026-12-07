@@ -28,6 +28,11 @@ function loadSlices() {
     .map((f) => JSON.parse(fs.readFileSync(path.join(machinesDir, f), "utf8")));
 }
 
+// A slice's "this month" figure only counts if it was collected this month;
+// otherwise a stale slice would keep adding an old month's tokens to the current one.
+const thisMonth = new Date().toISOString().slice(0, 7);
+const monthOf = (s, v) => ((s.collectedAt || "").slice(0, 7) === thisMonth ? v || 0 : 0);
+
 function round(n) {
   return Math.round((n + Number.EPSILON) * 100) / 100;
 }
@@ -47,7 +52,7 @@ function mergeClaude(slices) {
     any = true;
     for (const k of Object.keys(totals)) totals[k] += c.totals?.[k] || 0;
     tokens2026 += c.totalTokens2026 || 0;
-    tokensMonth += c.totalTokensMonth || 0;
+    tokensMonth += monthOf(s, c.totalTokensMonth);
     byMachine.push({ machine: s.machine.id, totalTokens: c.totals.totalTokens, costUsd: c.totals.costUsd });
     for (const m of c.models || []) {
       const p = models.get(m.model) || { model: m.model, totalTokens: 0, cost: 0 };
@@ -94,7 +99,7 @@ function mergeSummed(slices, tool) {
     any = true;
     for (const k of Object.keys(totals)) totals[k] += c.totals?.[k] || 0;
     totalTokens2026 += c.totalTokens2026 || 0;
-    totalTokensMonth += c.totalTokensMonth || 0;
+    totalTokensMonth += monthOf(s, c.totalTokensMonth);
     count += c.sessions || c.turns || 0;
     for (const m of c.models || []) {
       const p = models.get(m.model) || { model: m.model, totalTokens: 0 };
@@ -180,7 +185,7 @@ merged.headline = {
   totalTokens: sum(tokTool), // all-time
   outputTokens: claudeOut + cursorOut + codexOut + kimiOut,
   modelsUsed: modelNames.size,
-  machineCount: merged.machines.length,
+  machineCount: merged.machines.filter((m) => m.platform !== "estimate").length,
 };
 
 // Combined daily trend across the local-rollout tools that expose per-day data

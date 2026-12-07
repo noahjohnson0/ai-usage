@@ -1,46 +1,109 @@
 {
   "schema": 1,
-  "generatedAt": "2026-06-16T04:10:30.953Z",
+  "generatedAt": "2026-12-07T18:00:36.412Z",
   "machines": [
+    {
+      "id": "m5",
+      "platform": "darwin",
+      "collectedAt": "2026-12-07T17:54:37.625Z"
+    },
     {
       "id": "macbook-m4-max",
       "platform": "darwin",
       "collectedAt": "2026-06-16T04:10:17.649Z"
     },
     {
+      "id": "max",
+      "platform": "darwin",
+      "collectedAt": "2026-12-07T17:56:24.583Z"
+    },
+    {
+      "id": "svr-2026-06-16-on",
+      "platform": "win32",
+      "collectedAt": "2026-12-07T17:58:44.722Z"
+    },
+    {
       "id": "svr",
       "platform": "win32",
       "collectedAt": "2026-06-15T22:18:58.369Z"
-    },
-    {
-      "id": "cloud",
-      "collectedAt": "2026-06-16T04:10:30.953Z"
     }
   ],
   "tools": {
     "claude": {
       "available": true,
       "totals": {
-        "inputTokens": 8666164,
-        "outputTokens": 27927627,
-        "cacheCreationTokens": 121719487,
-        "cacheReadTokens": 5965053561,
-        "totalTokens": 6123366839
+        "inputTokens": 172207819,
+        "outputTokens": 294471894,
+        "cacheCreationTokens": 1412065513,
+        "cacheReadTokens": 84889726426,
+        "totalTokens": 91763115486
       },
-      "totalTokens2026": 6123366839,
-      "totalTokensMonth": 3318508100,
+      "totalTokens2026": 91763115486,
+      "totalTokensMonth": 11904702519,
       "models": [
         {
+          "model": "claude-opus-5-5",
+          "totalTokens": 51666800214
+        },
+        {
+          "model": "k3.1-pro",
+          "totalTokens": 13228847761
+        },
+        {
+          "model": "claude-sonnet-5-5",
+          "totalTokens": 8056114669
+        },
+        {
+          "model": "claude-fable-5-2",
+          "totalTokens": 6096685147
+        },
+        {
           "model": "claude-opus-4-8",
-          "totalTokens": 3456619471
+          "totalTokens": 3521490682
+        },
+        {
+          "model": "claude-opus-5",
+          "totalTokens": 3053520649
         },
         {
           "model": "claude-opus-4-7",
           "totalTokens": 2239951923
         },
         {
+          "model": "claude-fable-5-1",
+          "totalTokens": 1073605316
+        },
+        {
+          "model": "gpt-6-astra",
+          "totalTokens": 1062873465
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "totalTokens": 391907746
+        },
+        {
           "model": "claude-fable-5",
           "totalTokens": 337339453
+        },
+        {
+          "model": "kimi-for-coding",
+          "totalTokens": 246213074
+        },
+        {
+          "model": "k3.1-pro-highspeed",
+          "totalTokens": 234062632
+        },
+        {
+          "model": "claude-sonnet-5",
+          "totalTokens": 168794690
+        },
+        {
+          "model": "gpt-5.6-luna",
+          "totalTokens": 86998920
+        },
+        {
+          "model": "gpt-5.6-sol",
+          "totalTokens": 81535101
         },
         {
           "model": "claude-haiku-4-5-20251001",
@@ -48,57 +111,93 @@
         },
         {
           "model": "gpt-5.5",
-          "totalTokens": 6011573
-        },
-        {
-          "model": "gpt-oss:20b",
-          "totalTokens": 2018550
+          "totalTokens": 61668101
         },
         {
           "model": "claude-sonnet-4-6",
-          "totalTokens": 2016965
+          "totalTokens": 43273525
         },
         {
-          "model": "kimi-for-coding",
-          "totalTokens": 754561
+          "model": "claude-haiku-5-5",
+          "totalTokens": 18070667
+        },
+        {
+          "model": "[pi] gpt-oss-120b-heretic",
+          "totalTokens": 4054380
+        },
+        {
+          "model": "gpt-oss:20b",
+          "totalTokens": 4037100
+        },
+        {
+          "model": "qwen3.8:27b-mlx",
+          "totalTokens": 2924117
+        },
+        {
+          "model": "deepseek/deepseek-v4-pro",
+          "totalTokens": 2312688
+        },
+        {
+          "model": "gpt-5.6-terra",
+          "totalTokens": 301709
         },
         {
           "model": "[pi] qwen3:14b",
-          "totalTokens": 142295
+          "totalTokens": 284590
+        },
+        {
+          "model": "[pi] deepseek/deepseek-v4-pro",
+          "totalTokens": 257555
         },
         {
           "model": "[pi] qwen3-coder:30b-a3b-q4_K_M",
-          "totalTokens": 124004
+          "totalTokens": 248008
         },
         {
           "model": "[pi] gemma4:e4b",
-          "totalTokens": 119113
+          "totalTokens": 238226
         },
         {
           "model": "[pi] gpt-oss:20b",
-          "totalTokens": 102766
+          "totalTokens": 205532
+        },
+        {
+          "model": "k3",
+          "totalTokens": 133517
         },
         {
           "model": "[pi] devstral:24b",
-          "totalTokens": 39396
+          "totalTokens": 78792
+        },
+        {
+          "model": "openai/gpt-oss-20b",
+          "totalTokens": 52316
+        },
+        {
+          "model": "[pi] openai/gpt-oss-20b",
+          "totalTokens": 26143
         },
         {
           "model": "[pi] qwen2.5-coder:14b",
-          "totalTokens": 9879
+          "totalTokens": 19758
+        },
+        {
+          "model": "qwen3:14b",
+          "totalTokens": 4705
         }
       ],
       "daily": [
         {
           "date": "2026-05-09",
-          "totalTokens": 127339
+          "totalTokens": 254678
         },
         {
           "date": "2026-05-10",
-          "totalTokens": 382878
+          "totalTokens": 770461
         },
         {
           "date": "2026-05-13",
-          "totalTokens": 27236
+          "totalTokens": 54472
         },
         {
           "date": "2026-05-16",
@@ -134,7 +233,7 @@
         },
         {
           "date": "2026-05-24",
-          "totalTokens": 221855637
+          "totalTokens": 223863701
         },
         {
           "date": "2026-05-25",
@@ -174,7 +273,7 @@
         },
         {
           "date": "2026-06-03",
-          "totalTokens": 41992740
+          "totalTokens": 42003226
         },
         {
           "date": "2026-06-04",
@@ -210,17 +309,333 @@
         },
         {
           "date": "2026-06-15",
-          "totalTokens": 1393919929
+          "totalTokens": 1395009309
         },
         {
           "date": "2026-06-16",
-          "totalTokens": 1101376
+          "totalTokens": 3850722
+        },
+        {
+          "date": "2026-06-17",
+          "totalTokens": 3924882
+        },
+        {
+          "date": "2026-06-18",
+          "totalTokens": 17676232
+        },
+        {
+          "date": "2026-06-19",
+          "totalTokens": 23380927
+        },
+        {
+          "date": "2026-06-25",
+          "totalTokens": 1377260
+        },
+        {
+          "date": "2026-08-21",
+          "totalTokens": 2924117
+        },
+        {
+          "date": "2026-09-04",
+          "totalTokens": 146820774
+        },
+        {
+          "date": "2026-09-05",
+          "totalTokens": 540533608
+        },
+        {
+          "date": "2026-09-06",
+          "totalTokens": 147460348
+        },
+        {
+          "date": "2026-09-09",
+          "totalTokens": 35869388
+        },
+        {
+          "date": "2026-09-10",
+          "totalTokens": 252400880
+        },
+        {
+          "date": "2026-09-13",
+          "totalTokens": 55235
+        },
+        {
+          "date": "2026-09-18",
+          "totalTokens": 154265186
+        },
+        {
+          "date": "2026-09-19",
+          "totalTokens": 323432754
+        },
+        {
+          "date": "2026-09-20",
+          "totalTokens": 272518539
+        },
+        {
+          "date": "2026-09-21",
+          "totalTokens": 72238468
+        },
+        {
+          "date": "2026-09-22",
+          "totalTokens": 1098720853
+        },
+        {
+          "date": "2026-09-23",
+          "totalTokens": 904293131
+        },
+        {
+          "date": "2026-09-24",
+          "totalTokens": 831773990
+        },
+        {
+          "date": "2026-09-25",
+          "totalTokens": 280361674
+        },
+        {
+          "date": "2026-09-29",
+          "totalTokens": 124177
+        },
+        {
+          "date": "2026-09-30",
+          "totalTokens": 920014
+        },
+        {
+          "date": "2026-10-04",
+          "totalTokens": 68518319
+        },
+        {
+          "date": "2026-10-05",
+          "totalTokens": 5106983
+        },
+        {
+          "date": "2026-10-06",
+          "totalTokens": 25337540
+        },
+        {
+          "date": "2026-10-07",
+          "totalTokens": 3739958
+        },
+        {
+          "date": "2026-10-09",
+          "totalTokens": 3445813
+        },
+        {
+          "date": "2026-10-11",
+          "totalTokens": 51963629
+        },
+        {
+          "date": "2026-10-18",
+          "totalTokens": 637288085
+        },
+        {
+          "date": "2026-10-19",
+          "totalTokens": 10382984
+        },
+        {
+          "date": "2026-10-22",
+          "totalTokens": 973545
+        },
+        {
+          "date": "2026-10-23",
+          "totalTokens": 3474844
+        },
+        {
+          "date": "2026-10-24",
+          "totalTokens": 496638
+        },
+        {
+          "date": "2026-10-25",
+          "totalTokens": 378034992
+        },
+        {
+          "date": "2026-10-26",
+          "totalTokens": 333633799
+        },
+        {
+          "date": "2026-10-27",
+          "totalTokens": 486091484
+        },
+        {
+          "date": "2026-10-28",
+          "totalTokens": 817527690
+        },
+        {
+          "date": "2026-10-29",
+          "totalTokens": 1406680417
+        },
+        {
+          "date": "2026-10-30",
+          "totalTokens": 374143103
+        },
+        {
+          "date": "2026-10-31",
+          "totalTokens": 748119767
+        },
+        {
+          "date": "2026-11-01",
+          "totalTokens": 696090828
+        },
+        {
+          "date": "2026-11-02",
+          "totalTokens": 696235329
+        },
+        {
+          "date": "2026-11-03",
+          "totalTokens": 1701883537
+        },
+        {
+          "date": "2026-11-04",
+          "totalTokens": 1432113661
+        },
+        {
+          "date": "2026-11-05",
+          "totalTokens": 1248478467
+        },
+        {
+          "date": "2026-11-06",
+          "totalTokens": 1365606127
+        },
+        {
+          "date": "2026-11-07",
+          "totalTokens": 280956142
+        },
+        {
+          "date": "2026-11-08",
+          "totalTokens": 327284147
+        },
+        {
+          "date": "2026-11-09",
+          "totalTokens": 1200080192
+        },
+        {
+          "date": "2026-11-10",
+          "totalTokens": 487757357
+        },
+        {
+          "date": "2026-11-11",
+          "totalTokens": 493979278
+        },
+        {
+          "date": "2026-11-12",
+          "totalTokens": 713393826
+        },
+        {
+          "date": "2026-11-13",
+          "totalTokens": 527499773
+        },
+        {
+          "date": "2026-11-14",
+          "totalTokens": 110167949
+        },
+        {
+          "date": "2026-11-15",
+          "totalTokens": 459446769
+        },
+        {
+          "date": "2026-11-16",
+          "totalTokens": 1796411007
+        },
+        {
+          "date": "2026-11-17",
+          "totalTokens": 382779479
+        },
+        {
+          "date": "2026-11-18",
+          "totalTokens": 213152028
+        },
+        {
+          "date": "2026-11-19",
+          "totalTokens": 477376172
+        },
+        {
+          "date": "2026-11-20",
+          "totalTokens": 1608888170
+        },
+        {
+          "date": "2026-11-21",
+          "totalTokens": 2239756935
+        },
+        {
+          "date": "2026-11-22",
+          "totalTokens": 2710941818
+        },
+        {
+          "date": "2026-11-23",
+          "totalTokens": 2073395893
+        },
+        {
+          "date": "2026-11-24",
+          "totalTokens": 604849266
+        },
+        {
+          "date": "2026-11-25",
+          "totalTokens": 547543877
+        },
+        {
+          "date": "2026-11-26",
+          "totalTokens": 7359519857
+        },
+        {
+          "date": "2026-11-27",
+          "totalTokens": 9243004271
+        },
+        {
+          "date": "2026-11-28",
+          "totalTokens": 7522564720
+        },
+        {
+          "date": "2026-11-29",
+          "totalTokens": 9309722403
+        },
+        {
+          "date": "2026-11-30",
+          "totalTokens": 5431735389
+        },
+        {
+          "date": "2026-12-01",
+          "totalTokens": 2242117081
+        },
+        {
+          "date": "2026-12-02",
+          "totalTokens": 2644803647
+        },
+        {
+          "date": "2026-12-03",
+          "totalTokens": 1509760031
+        },
+        {
+          "date": "2026-12-04",
+          "totalTokens": 1058177980
+        },
+        {
+          "date": "2026-12-05",
+          "totalTokens": 2521472511
+        },
+        {
+          "date": "2026-12-06",
+          "totalTokens": 1707854928
+        },
+        {
+          "date": "2026-12-07",
+          "totalTokens": 220516341
         }
       ],
       "byMachine": [
         {
+          "machine": "m5",
+          "totalTokens": 54383395035
+        },
+        {
           "machine": "macbook-m4-max",
           "totalTokens": 3839681931
+        },
+        {
+          "machine": "max",
+          "totalTokens": 26261709778
+        },
+        {
+          "machine": "svr-2026-06-16-on",
+          "totalTokens": 4994643834
         },
         {
           "machine": "svr",
@@ -309,19 +724,31 @@
     "kimi": {
       "available": true,
       "totals": {
-        "inputTokens": 3865715,
-        "outputTokens": 696545,
+        "inputTokens": 132283140,
+        "outputTokens": 20902226,
         "cacheCreationTokens": 0,
-        "cacheReadTokens": 241858779,
-        "totalTokens": 246421039
+        "cacheReadTokens": 13565860103,
+        "totalTokens": 13719045469
       },
-      "totalTokens": 246421039,
-      "totalTokens2026": 246421039,
-      "totalTokensMonth": 246421039,
+      "totalTokens": 13719045469,
+      "totalTokens2026": 13719045469,
+      "totalTokensMonth": 2373674588,
       "models": [
         {
+          "model": "k3.1-pro",
+          "totalTokens": 13228847761
+        },
+        {
           "model": "kimi-for-coding",
-          "totalTokens": 246421039
+          "totalTokens": 256001559
+        },
+        {
+          "model": "k3.1-pro-highspeed",
+          "totalTokens": 234062632
+        },
+        {
+          "model": "k3",
+          "totalTokens": 133517
         }
       ],
       "daily": [
@@ -336,64 +763,252 @@
         {
           "date": "2026-06-15",
           "totalTokens": 223201376
+        },
+        {
+          "date": "2026-10-07",
+          "totalTokens": 1062153
+        },
+        {
+          "date": "2026-10-28",
+          "totalTokens": 153799225
+        },
+        {
+          "date": "2026-11-05",
+          "totalTokens": 286005030
+        },
+        {
+          "date": "2026-11-06",
+          "totalTokens": 760151430
+        },
+        {
+          "date": "2026-11-07",
+          "totalTokens": 136429016
+        },
+        {
+          "date": "2026-11-08",
+          "totalTokens": 111102224
+        },
+        {
+          "date": "2026-11-09",
+          "totalTokens": 320463814
+        },
+        {
+          "date": "2026-11-10",
+          "totalTokens": 497157960
+        },
+        {
+          "date": "2026-11-11",
+          "totalTokens": 355510960
+        },
+        {
+          "date": "2026-11-12",
+          "totalTokens": 338531238
+        },
+        {
+          "date": "2026-11-13",
+          "totalTokens": 79826261
+        },
+        {
+          "date": "2026-11-14",
+          "totalTokens": 310685092
+        },
+        {
+          "date": "2026-11-15",
+          "totalTokens": 158038233
+        },
+        {
+          "date": "2026-11-16",
+          "totalTokens": 1085946998
+        },
+        {
+          "date": "2026-11-17",
+          "totalTokens": 96542842
+        },
+        {
+          "date": "2026-11-18",
+          "totalTokens": 6719738
+        },
+        {
+          "date": "2026-11-19",
+          "totalTokens": 34149806
+        },
+        {
+          "date": "2026-11-20",
+          "totalTokens": 96191969
+        },
+        {
+          "date": "2026-11-21",
+          "totalTokens": 1011458737
+        },
+        {
+          "date": "2026-11-22",
+          "totalTokens": 412484268
+        },
+        {
+          "date": "2026-11-23",
+          "totalTokens": 10192896
+        },
+        {
+          "date": "2026-11-24",
+          "totalTokens": 8101152
+        },
+        {
+          "date": "2026-11-25",
+          "totalTokens": 6325090
+        },
+        {
+          "date": "2026-11-26",
+          "totalTokens": 701649673
+        },
+        {
+          "date": "2026-11-27",
+          "totalTokens": 1982598706
+        },
+        {
+          "date": "2026-11-28",
+          "totalTokens": 685316906
+        },
+        {
+          "date": "2026-11-29",
+          "totalTokens": 729412421
+        },
+        {
+          "date": "2026-11-30",
+          "totalTokens": 723096004
+        },
+        {
+          "date": "2026-12-01",
+          "totalTokens": 676100509
+        },
+        {
+          "date": "2026-12-02",
+          "totalTokens": 736894451
+        },
+        {
+          "date": "2026-12-03",
+          "totalTokens": 752959864
+        },
+        {
+          "date": "2026-12-04",
+          "totalTokens": 207719764
         }
       ],
-      "count": 2085
+      "count": 48351
     },
     "codex": {
       "available": true,
       "totals": {
-        "inputTokens": 5968966,
-        "outputTokens": 42607,
+        "inputTokens": 1648666685,
+        "outputTokens": 3807966,
         "cacheCreationTokens": 0,
         "cacheReadTokens": 0,
-        "totalTokens": 6011573
+        "totalTokens": 1652474651
       },
-      "totalTokens": 6011573,
-      "totalTokens2026": 6011573,
-      "totalTokensMonth": 6011573,
+      "totalTokens": 1652474651,
+      "totalTokens2026": 1652474651,
+      "totalTokensMonth": 493856382,
       "models": [
         {
+          "model": "gpt-6-astra",
+          "totalTokens": 775501241
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "totalTokens": 390545361
+        },
+        {
+          "model": "gpt-5.6-sol",
+          "totalTokens": 337959232
+        },
+        {
+          "model": "codex-auto-review",
+          "totalTokens": 103311021
+        },
+        {
           "model": "gpt-5.5",
-          "totalTokens": 6011573
+          "totalTokens": 45157796
         }
       ],
       "daily": [
         {
           "date": "2026-06-15",
-          "totalTokens": 6011573
+          "totalTokens": 6346392
+        },
+        {
+          "date": "2026-06-18",
+          "totalTokens": 38125144
+        },
+        {
+          "date": "2026-06-25",
+          "totalTokens": 616844
+        },
+        {
+          "date": "2026-09-05",
+          "totalTokens": 674346647
+        },
+        {
+          "date": "2026-09-06",
+          "totalTokens": 151702261
+        },
+        {
+          "date": "2026-09-09",
+          "totalTokens": 35804938
+        },
+        {
+          "date": "2026-09-10",
+          "totalTokens": 251128067
+        },
+        {
+          "date": "2026-10-07",
+          "totalTokens": 367219
+        },
+        {
+          "date": "2026-10-25",
+          "totalTokens": 180757
+        },
+        {
+          "date": "2026-12-05",
+          "totalTokens": 338942702
+        },
+        {
+          "date": "2026-12-06",
+          "totalTokens": 138817829
+        },
+        {
+          "date": "2026-12-07",
+          "totalTokens": 16095851
         }
       ],
-      "limitPercent": 3,
-      "weeklyPercent": 6,
-      "count": 11
+      "limitPercent": 0,
+      "weeklyPercent": 0,
+      "count": 106
     }
   },
   "headline": {
-    "tokensMonth": 3572005950,
-    "tokens2026": 6758790188,
-    "totalTokens": 6859166442,
-    "outputTokens": 35219161,
-    "modelsUsed": 24,
-    "machineCount": 3,
+    "tokensMonth": 14773298727,
+    "tokens2026": 107517626343,
+    "totalTokens": 107618002597,
+    "outputTokens": 325734468,
+    "modelsUsed": 47,
+    "machineCount": 5,
     "tokenAnchor": {
-      "value": 6758790188,
-      "atMs": 1781583030955,
-      "ratePerSec": 400
+      "value": 107517626343,
+      "atMs": 1796666436413,
+      "ratePerSec": 3104
     }
   },
   "dailyCombined": [
     {
       "date": "2026-05-09",
-      "totalTokens": 127339
+      "totalTokens": 254678
     },
     {
       "date": "2026-05-10",
-      "totalTokens": 382878
+      "totalTokens": 770461
     },
     {
       "date": "2026-05-13",
-      "totalTokens": 27236
+      "totalTokens": 54472
     },
     {
       "date": "2026-05-16",
@@ -429,7 +1044,7 @@
     },
     {
       "date": "2026-05-24",
-      "totalTokens": 221855637
+      "totalTokens": 223863701
     },
     {
       "date": "2026-05-25",
@@ -469,7 +1084,7 @@
     },
     {
       "date": "2026-06-03",
-      "totalTokens": 41992740
+      "totalTokens": 42003226
     },
     {
       "date": "2026-06-04",
@@ -505,11 +1120,315 @@
     },
     {
       "date": "2026-06-15",
-      "totalTokens": 1623132878
+      "totalTokens": 1624557077
     },
     {
       "date": "2026-06-16",
-      "totalTokens": 1101376
+      "totalTokens": 3850722
+    },
+    {
+      "date": "2026-06-17",
+      "totalTokens": 3924882
+    },
+    {
+      "date": "2026-06-18",
+      "totalTokens": 55801376
+    },
+    {
+      "date": "2026-06-19",
+      "totalTokens": 23380927
+    },
+    {
+      "date": "2026-06-25",
+      "totalTokens": 1994104
+    },
+    {
+      "date": "2026-08-21",
+      "totalTokens": 2924117
+    },
+    {
+      "date": "2026-09-04",
+      "totalTokens": 146820774
+    },
+    {
+      "date": "2026-09-05",
+      "totalTokens": 1214880255
+    },
+    {
+      "date": "2026-09-06",
+      "totalTokens": 299162609
+    },
+    {
+      "date": "2026-09-09",
+      "totalTokens": 71674326
+    },
+    {
+      "date": "2026-09-10",
+      "totalTokens": 503528947
+    },
+    {
+      "date": "2026-09-13",
+      "totalTokens": 55235
+    },
+    {
+      "date": "2026-09-18",
+      "totalTokens": 154265186
+    },
+    {
+      "date": "2026-09-19",
+      "totalTokens": 323432754
+    },
+    {
+      "date": "2026-09-20",
+      "totalTokens": 272518539
+    },
+    {
+      "date": "2026-09-21",
+      "totalTokens": 72238468
+    },
+    {
+      "date": "2026-09-22",
+      "totalTokens": 1098720853
+    },
+    {
+      "date": "2026-09-23",
+      "totalTokens": 904293131
+    },
+    {
+      "date": "2026-09-24",
+      "totalTokens": 831773990
+    },
+    {
+      "date": "2026-09-25",
+      "totalTokens": 280361674
+    },
+    {
+      "date": "2026-09-29",
+      "totalTokens": 124177
+    },
+    {
+      "date": "2026-09-30",
+      "totalTokens": 920014
+    },
+    {
+      "date": "2026-10-04",
+      "totalTokens": 68518319
+    },
+    {
+      "date": "2026-10-05",
+      "totalTokens": 5106983
+    },
+    {
+      "date": "2026-10-06",
+      "totalTokens": 25337540
+    },
+    {
+      "date": "2026-10-07",
+      "totalTokens": 5169330
+    },
+    {
+      "date": "2026-10-09",
+      "totalTokens": 3445813
+    },
+    {
+      "date": "2026-10-11",
+      "totalTokens": 51963629
+    },
+    {
+      "date": "2026-10-18",
+      "totalTokens": 637288085
+    },
+    {
+      "date": "2026-10-19",
+      "totalTokens": 10382984
+    },
+    {
+      "date": "2026-10-22",
+      "totalTokens": 973545
+    },
+    {
+      "date": "2026-10-23",
+      "totalTokens": 3474844
+    },
+    {
+      "date": "2026-10-24",
+      "totalTokens": 496638
+    },
+    {
+      "date": "2026-10-25",
+      "totalTokens": 378215749
+    },
+    {
+      "date": "2026-10-26",
+      "totalTokens": 333633799
+    },
+    {
+      "date": "2026-10-27",
+      "totalTokens": 486091484
+    },
+    {
+      "date": "2026-10-28",
+      "totalTokens": 971326915
+    },
+    {
+      "date": "2026-10-29",
+      "totalTokens": 1406680417
+    },
+    {
+      "date": "2026-10-30",
+      "totalTokens": 374143103
+    },
+    {
+      "date": "2026-10-31",
+      "totalTokens": 748119767
+    },
+    {
+      "date": "2026-11-01",
+      "totalTokens": 696090828
+    },
+    {
+      "date": "2026-11-02",
+      "totalTokens": 696235329
+    },
+    {
+      "date": "2026-11-03",
+      "totalTokens": 1701883537
+    },
+    {
+      "date": "2026-11-04",
+      "totalTokens": 1432113661
+    },
+    {
+      "date": "2026-11-05",
+      "totalTokens": 1534483497
+    },
+    {
+      "date": "2026-11-06",
+      "totalTokens": 2125757557
+    },
+    {
+      "date": "2026-11-07",
+      "totalTokens": 417385158
+    },
+    {
+      "date": "2026-11-08",
+      "totalTokens": 438386371
+    },
+    {
+      "date": "2026-11-09",
+      "totalTokens": 1520544006
+    },
+    {
+      "date": "2026-11-10",
+      "totalTokens": 984915317
+    },
+    {
+      "date": "2026-11-11",
+      "totalTokens": 849490238
+    },
+    {
+      "date": "2026-11-12",
+      "totalTokens": 1051925064
+    },
+    {
+      "date": "2026-11-13",
+      "totalTokens": 607326034
+    },
+    {
+      "date": "2026-11-14",
+      "totalTokens": 420853041
+    },
+    {
+      "date": "2026-11-15",
+      "totalTokens": 617485002
+    },
+    {
+      "date": "2026-11-16",
+      "totalTokens": 2882358005
+    },
+    {
+      "date": "2026-11-17",
+      "totalTokens": 479322321
+    },
+    {
+      "date": "2026-11-18",
+      "totalTokens": 219871766
+    },
+    {
+      "date": "2026-11-19",
+      "totalTokens": 511525978
+    },
+    {
+      "date": "2026-11-20",
+      "totalTokens": 1705080139
+    },
+    {
+      "date": "2026-11-21",
+      "totalTokens": 3251215672
+    },
+    {
+      "date": "2026-11-22",
+      "totalTokens": 3123426086
+    },
+    {
+      "date": "2026-11-23",
+      "totalTokens": 2083588789
+    },
+    {
+      "date": "2026-11-24",
+      "totalTokens": 612950418
+    },
+    {
+      "date": "2026-11-25",
+      "totalTokens": 553868967
+    },
+    {
+      "date": "2026-11-26",
+      "totalTokens": 8061169530
+    },
+    {
+      "date": "2026-11-27",
+      "totalTokens": 11225602977
+    },
+    {
+      "date": "2026-11-28",
+      "totalTokens": 8207881626
+    },
+    {
+      "date": "2026-11-29",
+      "totalTokens": 10039134824
+    },
+    {
+      "date": "2026-11-30",
+      "totalTokens": 6154831393
+    },
+    {
+      "date": "2026-12-01",
+      "totalTokens": 2918217590
+    },
+    {
+      "date": "2026-12-02",
+      "totalTokens": 3381698098
+    },
+    {
+      "date": "2026-12-03",
+      "totalTokens": 2262719895
+    },
+    {
+      "date": "2026-12-04",
+      "totalTokens": 1265897744
+    },
+    {
+      "date": "2026-12-05",
+      "totalTokens": 2860415213
+    },
+    {
+      "date": "2026-12-06",
+      "totalTokens": 1846672757
+    },
+    {
+      "date": "2026-12-07",
+      "totalTokens": 236612192
     }
   ]
 }
