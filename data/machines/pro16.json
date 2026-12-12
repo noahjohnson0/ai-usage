@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "machine": {
+    "id": "pro16",
+    "hostname": "pro16",
+    "platform": "darwin",
+    "arch": "arm64"
+  },
+  "collectedAt": "2026-12-12T20:36:32.952Z",
+  "tools": {
+    "claude": {
+      "available": true,
+      "source": "local:ccusage",
+      "totals": {
+        "inputTokens": 3918,
+        "outputTokens": 1402502,
+        "cacheCreationTokens": 4842467,
+        "cacheReadTokens": 262819203,
+        "totalTokens": 269068090
+      },
+      "totalTokens2026": 269068090,
+      "totalTokensMonth": 101487906,
+      "models": [
+        {
+          "model": "claude-opus-5-5",
+          "totalTokens": 218055256
+        },
+        {
+          "model": "claude-fable-5-2",
+          "totalTokens": 36366618
+        },
+        {
+          "model": "claude-sonnet-5-5",
+          "totalTokens": 14646216
+        }
+      ],
+      "daily": [
+        {
+          "date": "2026-11-27",
+          "totalTokens": 167580184
+        },
+        {
+          "date": "2026-12-05",
+          "totalTokens": 84381286
+        },
+        {
+          "date": "2026-12-06",
+          "totalTokens": 16132766
+        },
+        {
+          "date": "2026-12-07",
+          "totalTokens": 973854
+        }
+      ],
+      "days": 4
+    },
+    "cursor": {
+      "available": false,
+      "note": "cursor state.vscdb not found on this machine"
+    },
+    "openrouter": {
+      "available": false,
+      "note": "OPENROUTER_API_KEY not set"
+    },
+    "kimi": {
+      "available": false,
+      "note": "no kimi-code sessions on this machine"
+    },
+    "codex": {
+      "available": false,
+      "note": "no codex sessions on this machine"
+    }
+  }
+}

@@ -6,52 +6,56 @@
     "platform": "darwin",
     "arch": "arm64"
   },
-  "collectedAt": "2026-12-07T17:54:37.625Z",
+  "collectedAt": "2026-12-12T20:36:29.871Z",
   "tools": {
     "claude": {
       "available": true,
       "source": "local:ccusage",
       "totals": {
-        "inputTokens": 69112033,
-        "outputTokens": 197845266,
-        "cacheCreationTokens": 1031043347,
-        "cacheReadTokens": 53085394389,
-        "totalTokens": 54383395035
+        "inputTokens": 93289885,
+        "outputTokens": 235192443,
+        "cacheCreationTokens": 1171410799,
+        "cacheReadTokens": 64095019436,
+        "totalTokens": 65594912563
       },
-      "totalTokens2026": 54383395035,
-      "totalTokensMonth": 11904702519,
+      "totalTokens2026": 65594912563,
+      "totalTokensMonth": 23116220047,
       "models": [
         {
           "model": "claude-opus-5-5",
-          "totalTokens": 32977092087
+          "totalTokens": 38623727324
+        },
+        {
+          "model": "claude-fable-5-2",
+          "totalTokens": 8466845773
         },
         {
           "model": "claude-sonnet-5-5",
-          "totalTokens": 7612643493
+          "totalTokens": 7761285233
         },
         {
           "model": "k3.1-pro",
           "totalTokens": 6967593541
         },
         {
-          "model": "claude-fable-5-2",
-          "totalTokens": 6087224424
+          "model": "gpt-6.2-sol",
+          "totalTokens": 2574072531
         },
         {
-          "model": "gpt-6.2-sol",
-          "totalTokens": 391907746
+          "model": "gpt-6.2-astra",
+          "totalTokens": 657988054
+        },
+        {
+          "model": "gpt-5.6-luna",
+          "totalTokens": 278304619
         },
         {
           "model": "k3.1-pro-highspeed",
           "totalTokens": 234062632
         },
         {
-          "model": "gpt-5.6-luna",
-          "totalTokens": 86998920
-        },
-        {
           "model": "claude-haiku-5-5",
-          "totalTokens": 17353825
+          "totalTokens": 22514489
         },
         {
           "model": "kimi-for-coding",
@@ -137,10 +141,30 @@
         },
         {
           "date": "2026-12-07",
-          "totalTokens": 220516341
+          "totalTokens": 2799656382
+        },
+        {
+          "date": "2026-12-08",
+          "totalTokens": 3832357885
+        },
+        {
+          "date": "2026-12-09",
+          "totalTokens": 514856899
+        },
+        {
+          "date": "2026-12-10",
+          "totalTokens": 866796047
+        },
+        {
+          "date": "2026-12-11",
+          "totalTokens": 2269810368
+        },
+        {
+          "date": "2026-12-12",
+          "totalTokens": 1148556288
         }
       ],
-      "days": 20
+      "days": 25
     },
     "cursor": {
       "available": false,
@@ -229,23 +253,27 @@
       "available": true,
       "source": "local:codex-rollouts",
       "totals": {
-        "inputTokens": 493331937,
-        "cachedInputTokens": 486818944,
-        "outputTokens": 524445,
-        "reasoningOutputTokens": 184734,
-        "totalTokens": 493856382
+        "inputTokens": 3537843736,
+        "cachedInputTokens": 3505974784,
+        "outputTokens": 4854152,
+        "reasoningOutputTokens": 1727244,
+        "totalTokens": 3542697888
       },
-      "totalTokens": 493856382,
-      "totalTokens2026": 493856382,
-      "totalTokensMonth": 493856382,
+      "totalTokens": 3542697888,
+      "totalTokens2026": 3542697888,
+      "totalTokensMonth": 3542697888,
       "models": [
         {
           "model": "gpt-6.2-sol",
-          "totalTokens": 390545361
+          "totalTokens": 2533464451
+        },
+        {
+          "model": "gpt-6.2-astra",
+          "totalTokens": 686748063
         },
         {
           "model": "codex-auto-review",
-          "totalTokens": 103311021
+          "totalTokens": 322485374
         }
       ],
       "daily": [
@@ -260,11 +288,31 @@
         {
           "date": "2026-12-07",
           "totalTokens": 16095851
+        },
+        {
+          "date": "2026-12-08",
+          "totalTokens": 1597853549
+        },
+        {
+          "date": "2026-12-09",
+          "totalTokens": 122897913
+        },
+        {
+          "date": "2026-12-10",
+          "totalTokens": 21360225
+        },
+        {
+          "date": "2026-12-11",
+          "totalTokens": 1120441278
+        },
+        {
+          "date": "2026-12-12",
+          "totalTokens": 186288541
         }
       ],
-      "limitPercent": 5,
+      "limitPercent": 29,
       "weeklyPercent": null,
-      "sessions": 14
+      "sessions": 71
     }
   }
 }
