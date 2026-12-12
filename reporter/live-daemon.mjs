@@ -134,6 +134,17 @@ function scanClaude(first = false) {
   for (const [k, v] of recent) if (v.at < cutoff) recent.delete(k);
 }
 
+// Between full walks (every FULL_EVERY ticks, which also finds new transcripts)
+// only re-read files written in the last KEEP_MS: stat-ing every transcript
+// every 3 s kept the daemon at ~10% CPU on a machine with thousands of them.
+const FULL_EVERY = 10;
+let tickNo = 0;
+function scanClaudeFast() {
+  if (++tickNo % FULL_EVERY === 0) return scanClaude();
+  const cutoff = Date.now() - KEEP_MS;
+  for (const [f, t] of lastWrite) if (t >= cutoff) readNew(f, false);
+}
+
 // Kimi and Codex sessions count as live agents too.
 function otherActiveSessions(now) {
   let n = 0;
@@ -319,7 +330,7 @@ writeTotals();
 log(`started in ${Date.now() - t0} ms: ${files.size} transcripts, ${recent.size} recent messages; bumping ${DB_URL}/live every ${TICK_MS / 1000}s as ${MACHINE}`);
 
 setInterval(() => {
-  scanClaude();
+  scanClaudeFast();
   tick();
 }, TICK_MS);
 setInterval(async () => {
