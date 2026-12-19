@@ -6,56 +6,88 @@
     "platform": "darwin",
     "arch": "arm64"
   },
-  "collectedAt": "2026-12-07T17:54:37.625Z",
+  "collectedAt": "2026-12-19T18:35:30.078Z",
   "tools": {
     "claude": {
       "available": true,
       "source": "local:ccusage",
       "totals": {
-        "inputTokens": 69112033,
-        "outputTokens": 197845266,
-        "cacheCreationTokens": 1031043347,
-        "cacheReadTokens": 53085394389,
-        "totalTokens": 54383395035
+        "inputTokens": 209779710,
+        "outputTokens": 354380194,
+        "cacheCreationTokens": 1599568802,
+        "cacheReadTokens": 97027388989,
+        "totalTokens": 99195308209
       },
-      "totalTokens2026": 54383395035,
-      "totalTokensMonth": 11904702519,
+      "totalTokens2026": 99195308209,
+      "totalTokensMonth": 56716615693,
       "models": [
         {
           "model": "claude-opus-5-5",
-          "totalTokens": 32977092087
-        },
-        {
-          "model": "claude-sonnet-5-5",
-          "totalTokens": 7612643493
-        },
-        {
-          "model": "k3.1-pro",
-          "totalTokens": 6967593541
+          "totalTokens": 63333997370
         },
         {
           "model": "claude-fable-5-2",
-          "totalTokens": 6087224424
+          "totalTokens": 8498061300
+        },
+        {
+          "model": "claude-sonnet-5-5",
+          "totalTokens": 7910421834
+        },
+        {
+          "model": "gpt-6.3-astra",
+          "totalTokens": 7167103945
+        },
+        {
+          "model": "k3.1-pro",
+          "totalTokens": 6976287616
         },
         {
           "model": "gpt-6.2-sol",
-          "totalTokens": 391907746
+          "totalTokens": 2677123641
+        },
+        {
+          "model": "gemini-4-neon",
+          "totalTokens": 904049486
+        },
+        {
+          "model": "gpt-6.2-astra",
+          "totalTokens": 795030537
+        },
+        {
+          "model": "gemini-4-neon-t",
+          "totalTokens": 351842538
+        },
+        {
+          "model": "gpt-5.6-luna",
+          "totalTokens": 279729555
         },
         {
           "model": "k3.1-pro-highspeed",
           "totalTokens": 234062632
         },
         {
-          "model": "gpt-5.6-luna",
-          "totalTokens": 86998920
+          "model": "claude-haiku-5-5",
+          "totalTokens": 28178260
         },
         {
-          "model": "claude-haiku-5-5",
-          "totalTokens": 17353825
+          "model": "gemini-4-hydrogen",
+          "totalTokens": 22581312
         },
         {
           "model": "kimi-for-coding",
           "totalTokens": 8518367
+        },
+        {
+          "model": "gemini-4-hydrogen-tiered-high",
+          "totalTokens": 3368976
+        },
+        {
+          "model": "qwen3.5-9b-q4_k_m",
+          "totalTokens": 496001
+        },
+        {
+          "model": "gpt-6-luna",
+          "totalTokens": 264325
         }
       ],
       "daily": [
@@ -137,10 +169,58 @@
         },
         {
           "date": "2026-12-07",
-          "totalTokens": 220516341
+          "totalTokens": 2799656382
+        },
+        {
+          "date": "2026-12-08",
+          "totalTokens": 3832357885
+        },
+        {
+          "date": "2026-12-09",
+          "totalTokens": 514856899
+        },
+        {
+          "date": "2026-12-10",
+          "totalTokens": 866796047
+        },
+        {
+          "date": "2026-12-11",
+          "totalTokens": 2269810368
+        },
+        {
+          "date": "2026-12-12",
+          "totalTokens": 1355486886
+        },
+        {
+          "date": "2026-12-13",
+          "totalTokens": 2296903339
+        },
+        {
+          "date": "2026-12-14",
+          "totalTokens": 3099129940
+        },
+        {
+          "date": "2026-12-15",
+          "totalTokens": 6208542804
+        },
+        {
+          "date": "2026-12-16",
+          "totalTokens": 6596742346
+        },
+        {
+          "date": "2026-12-17",
+          "totalTokens": 4020545278
+        },
+        {
+          "date": "2026-12-18",
+          "totalTokens": 6938631917
+        },
+        {
+          "date": "2026-12-19",
+          "totalTokens": 4232969424
         }
       ],
-      "days": 20
+      "days": 32
     },
     "cursor": {
       "available": false,
@@ -154,19 +234,19 @@
       "available": true,
       "source": "local:kimi-code-wire",
       "totals": {
-        "inputTokens": 62624256,
-        "outputTokens": 11863636,
+        "inputTokens": 64330354,
+        "outputTokens": 11892964,
         "cacheCreationTokens": 0,
-        "cacheReadTokens": 7135686648,
-        "totalTokens": 7210174540
+        "cacheReadTokens": 7143033604,
+        "totalTokens": 7219256922
       },
-      "totalTokens": 7210174540,
-      "totalTokens2026": 7210174540,
-      "totalTokensMonth": 2373674588,
+      "totalTokens": 7219256922,
+      "totalTokens2026": 7219256922,
+      "totalTokensMonth": 2382756970,
       "models": [
         {
           "model": "k3.1-pro",
-          "totalTokens": 6967593541
+          "totalTokens": 6976675923
         },
         {
           "model": "k3.1-pro-highspeed",
@@ -221,31 +301,55 @@
         {
           "date": "2026-12-04",
           "totalTokens": 207719764
+        },
+        {
+          "date": "2026-12-16",
+          "totalTokens": 413847
+        },
+        {
+          "date": "2026-12-17",
+          "totalTokens": 7587430
+        },
+        {
+          "date": "2026-12-19",
+          "totalTokens": 1081105
         }
       ],
-      "turns": 26424
+      "turns": 26498
     },
     "codex": {
       "available": true,
       "source": "local:codex-rollouts",
       "totals": {
-        "inputTokens": 493331937,
-        "cachedInputTokens": 486818944,
-        "outputTokens": 524445,
-        "reasoningOutputTokens": 184734,
-        "totalTokens": 493856382
+        "inputTokens": 8129529073,
+        "cachedInputTokens": 8058285945,
+        "outputTokens": 13229611,
+        "reasoningOutputTokens": 3589385,
+        "totalTokens": 8142758684
       },
-      "totalTokens": 493856382,
-      "totalTokens2026": 493856382,
-      "totalTokensMonth": 493856382,
+      "totalTokens": 8142758684,
+      "totalTokens2026": 8142758684,
+      "totalTokensMonth": 8142758684,
       "models": [
         {
+          "model": "gpt-6.3-astra",
+          "totalTokens": 4359229414
+        },
+        {
           "model": "gpt-6.2-sol",
-          "totalTokens": 390545361
+          "totalTokens": 2642719499
+        },
+        {
+          "model": "gpt-6.2-astra",
+          "totalTokens": 816597349
         },
         {
           "model": "codex-auto-review",
-          "totalTokens": 103311021
+          "totalTokens": 323948097
+        },
+        {
+          "model": "gpt-6-luna",
+          "totalTokens": 264325
         }
       ],
       "daily": [
@@ -260,11 +364,55 @@
         {
           "date": "2026-12-07",
           "totalTokens": 16095851
+        },
+        {
+          "date": "2026-12-08",
+          "totalTokens": 1597853549
+        },
+        {
+          "date": "2026-12-09",
+          "totalTokens": 122897913
+        },
+        {
+          "date": "2026-12-10",
+          "totalTokens": 21360225
+        },
+        {
+          "date": "2026-12-11",
+          "totalTokens": 1307804104
+        },
+        {
+          "date": "2026-12-12",
+          "totalTokens": 186288541
+        },
+        {
+          "date": "2026-12-13",
+          "totalTokens": 7639349
+        },
+        {
+          "date": "2026-12-14",
+          "totalTokens": 2295016019
+        },
+        {
+          "date": "2026-12-15",
+          "totalTokens": 63847147
+        },
+        {
+          "date": "2026-12-16",
+          "totalTokens": 1277175260
+        },
+        {
+          "date": "2026-12-17",
+          "totalTokens": 103728815
+        },
+        {
+          "date": "2026-12-18",
+          "totalTokens": 665291380
         }
       ],
-      "limitPercent": 5,
+      "limitPercent": 63,
       "weeklyPercent": null,
-      "sessions": 14
+      "sessions": 118
     }
   }
 }
